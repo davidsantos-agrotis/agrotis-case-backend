@@ -8,7 +8,7 @@ API REST para gerenciamento de safras agrícolas, desenvolvida em Spring Boot.
 
 | Requisito | Versão mínima |
 |-----------|---------------|
-| Java JDK  | 17            |
+| Java JDK  | 11            |
 | Maven     | 3.8+          |
 
 > Não é necessário banco de dados externo. A aplicação utiliza **H2 in-memory** configurado automaticamente.
@@ -116,16 +116,16 @@ Ao enviar uma requisição de atualização (PUT) para uma safra existente, a AP
 
 ---
 
-### 📌 Estória 5 — Cadastro de safra apresenta comportamento inconsistente com o banco de dados
+### 📌 Estória 5 — Cadastro de safra não funciona
 
 > **Como** operador do sistema,  
-> **quero** que o cadastro de uma safra seja completamente revertido em caso de falha,  
-> **para que** o banco de dados nunca fique em um estado inconsistente.
+> **quero** cadastrar novas safras com sucesso,  
+> **para que** eu possa alimentar o sistema com novos dados de produção.
 
 **Problema relatado:**  
-Ao cadastrar uma nova safra, a API retorna erro HTTP 500 (falha no serviço de notificação). Porém, ao verificar o banco de dados, a safra foi persistida mesmo assim. O comportamento esperado é que, em caso de qualquer falha durante o processo de cadastro, nenhuma alteração deva ser salva no banco de dados.
+Ao tentar cadastrar uma nova safra, a API retorna erro HTTP 500. O problema parece estar relacionado a uma falha no serviço de notificação que interrompe o processo principal de cadastro.
 
-**Critério de aceite:** Se qualquer etapa do cadastro falhar, a transação deve ser completamente revertida. Nenhum dado parcial deve ser salvo.
+**Critério de aceite:** O cadastro de safras deve funcionar corretamente, persistindo os dados no banco de dados, mesmo que o serviço de notificação precise ser ajustado.
 
 ---
 
