@@ -1,0 +1,8 @@
+com/agrotis/safras/service/NotificationService.class
+com/agrotis/safras/service/SafraService.class
+com/agrotis/safras/domain/Insumo.class
+com/agrotis/safras/controller/SafraRequest.class
+com/agrotis/safras/domain/Safra.class
+com/agrotis/safras/repository/SafraRepository.class
+com/agrotis/safras/SafrasApplication.class
+com/agrotis/safras/controller/SafraController.class
